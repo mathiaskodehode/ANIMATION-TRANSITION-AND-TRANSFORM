@@ -1,4 +1,150 @@
+:root {
+    --fontColor: #444;
+    --backgroundColor: #ff8;
+    --accentColor: #8f8;
+    --imageWidth: 256px;
+}
+
 * {
     margin: 0;
     padding: 0;
+    color: var(--fontColor);
+}
+
+body,
+main {
+    display: grid;
+    place-items: center;
+    background-color: var(--backgroundColor);
+}
+
+body {
+    gap: 32px;
+}
+
+main {
+    gap: 16px;
+}
+
+header,
+footer,
+button {
+    background-color: var(--accentColor);
+}
+
+footer {
+    margin-top: 128px;
+    position: relative;
+    animation: rotate 4s linear infinite;
+}
+
+button {
+    transition: ease-in 8s;
+    z-index: 1;
+}
+
+button:hover {
+    transform: scale(32);
+    background-color: var(--accentColor);
+}
+
+#image {
+    width: var(--imageWidth);
+    position: relative;
+    animation: imageArrive 2s linear;
+}
+
+a {
+    animation: breath 1.5s linear infinite;
+}
+
+a:hover {
+    color: #aaf;
+}
+
+header {
+    position: relative;
+    animation: shiver .2s linear infinite;
+}
+
+#rotate {
+    color: red;
+    font-size: 128px;
+    position: absolute;
+    top: 70%;
+    animation: rotate 1s linear;
+}
+
+@keyframes imageArrive {
+
+    0% {
+        left: calc(100vw + var(--imageWidth));
+    }
+
+    50% {
+        left: -200px;
+    }
+
+    75% {
+        left: 100px;
+    }
+
+    100% {
+        left: 0px;
+    }
+}
+
+@keyframes rotate {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes breath {
+
+    0%,
+    50%,
+    100% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.25);
+    }
+
+    75% {
+        transform: scale(.75);
+    }
+}
+
+@keyframes shiver {
+
+    0%,
+    50%,
+    100% {
+        left: 0;
+        top: 0;
+    }
+
+    13% {
+        top: 1px;
+    }
+
+    25% {
+        left: 2px;
+    }
+
+    33% {
+        top: -1px;
+    }
+
+    75% {
+        left: -2px;
+    }
+
 }
